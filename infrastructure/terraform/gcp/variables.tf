@@ -47,3 +47,50 @@ variable "gke_binauthz_enabled" {
   type        = bool
   default     = false
 }
+
+variable "broker_image_enabled" {
+  description = "Create (true) or delete (false) the Broker VM image import prerequisites: APIs, Cloud Build IAM and VMDK bucket. The image itself is imported manually."
+  type        = bool
+  default     = false
+}
+
+variable "broker_enabled" {
+  description = "Create (true) or delete (false) the Broker VM instance and firewall. Needs the imported image (var.broker_image); turning it off keeps the image."
+  type        = bool
+  default     = false
+}
+
+variable "broker_image" {
+  description = "Name of the manually imported Broker VM image. Defaults to \"<name_prefix>broker\"."
+  type        = string
+  default     = null
+}
+
+variable "broker_machine_type" {
+  description = "Broker VM machine type: e2-standard-2 for Agent Proxy only, e2-standard-4 for multiple applets."
+  type        = string
+  default     = "e2-standard-2"
+}
+
+variable "broker_allowed_ips" {
+  description = "Source CIDRs allowed to reach the Broker VM web console on TCP 4443 (e.g. [\"203.0.113.10/32\"])."
+  type        = list(string)
+  default     = []
+
+  validation {
+    condition     = alltrue([for ip in var.broker_allowed_ips : can(cidrhost(ip, 0))])
+    error_message = "broker_allowed_ips entries must be valid CIDRs (use /32 for a single IP)."
+  }
+}
+
+variable "broker_agent_proxy_port" {
+  description = "Port of the Broker VM Agent Proxy (Local Agent Settings applet). Must match the port set in the applet."
+  type        = number
+  default     = 8888
+}
+
+variable "registry_enabled" {
+  description = "Create (true) or delete (false) the Artifact Registry Docker repository. Disabling it deletes every image in it."
+  type        = bool
+  default     = true
+}

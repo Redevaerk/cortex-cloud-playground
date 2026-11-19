@@ -26,6 +26,7 @@ resource "google_project_service" "this" {
     "binaryauthorization.googleapis.com",
     "cloudkms.googleapis.com",
     "containeranalysis.googleapis.com",
+    "artifactregistry.googleapis.com",
   ])
 
   project            = google_project.this.project_id
