@@ -4,6 +4,7 @@
     <exclude-output />
     <content url="file://$MODULE_DIR$">
       <excludeFolder url="file://$MODULE_DIR$/infrastructure/terraform/gcp/.terraform" />
+      <excludeFolder url="file://$MODULE_DIR$/mcp/cortex-mcp/.venv" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

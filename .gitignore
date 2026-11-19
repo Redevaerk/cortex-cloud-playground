@@ -18,3 +18,8 @@ tfplan
 
 # Broker VM images
 *.vmdk
+
+# Python / Cortex MCP
+.env
+.venv/
+__pycache__/
