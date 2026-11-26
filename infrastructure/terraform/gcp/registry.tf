@@ -16,9 +16,3 @@ resource "google_artifact_registry_repository" "images" {
 
   depends_on = [google_project_service.this]
 }
-
-# Resource gained count: keep the existing repository (and its images) in state.
-moved {
-  from = google_artifact_registry_repository.images
-  to   = google_artifact_registry_repository.images[0]
-}

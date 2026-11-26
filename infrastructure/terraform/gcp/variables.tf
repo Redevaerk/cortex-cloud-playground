@@ -31,6 +31,12 @@ variable "isolated_internet_access" {
   default     = false
 }
 
+variable "vpc_flow_logs_enabled" {
+  description = "Enable VPC Flow Logs on all subnets (public, private, isolated). Logs go to Cloud Logging and add ingestion cost."
+  type        = bool
+  default     = false
+}
+
 variable "gke_subnet" {
   description = "Subnet where the GKE cluster is created: public, private or isolated. Changing it recreates the cluster."
   type        = string
@@ -42,8 +48,14 @@ variable "gke_subnet" {
   }
 }
 
+variable "binary_authorization_enabled" {
+  description = "Create (true) or delete (false) the Binary Authorization resources: KMS key, attestor and project policy."
+  type        = bool
+  default     = false
+}
+
 variable "gke_binauthz_enabled" {
-  description = "Enforce the project Binary Authorization policy on the GKE cluster."
+  description = "Enforce the project Binary Authorization policy on the GKE cluster. Requires binary_authorization_enabled = true."
   type        = bool
   default     = false
 }

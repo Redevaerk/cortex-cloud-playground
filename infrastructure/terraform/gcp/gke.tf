@@ -7,20 +7,22 @@ locals {
 }
 
 resource "google_service_account" "gke_nodes" {
+  count = var.gke_enabled ? 1 : 0
+
   project      = google_project.this.project_id
   account_id   = "${var.name_prefix}gke"
   display_name = "${var.name_prefix} GKE nodes"
 }
 
 resource "google_project_iam_member" "gke_nodes" {
-  for_each = toset([
+  for_each = var.gke_enabled ? toset([
     "roles/container.defaultNodeServiceAccount",
     "roles/artifactregistry.reader",
-  ])
+  ]) : toset([])
 
   project = google_project.this.project_id
   role    = each.value
-  member  = "serviceAccount:${google_service_account.gke_nodes.email}"
+  member  = "serviceAccount:${google_service_account.gke_nodes[0].email}"
 }
 
 # Zonal Standard cluster: one free zonal cluster management fee per billing account.
@@ -49,6 +51,15 @@ resource "google_container_cluster" "this" {
     enable_private_endpoint = false
   }
 
+  # DNS-based control plane endpoint, reachable from anywhere (e.g. Cloud Shell)
+  # and authorized by IAM, not source IP:
+  #   gcloud container clusters get-credentials <name> --location <zone> --dns-endpoint
+  control_plane_endpoints_config {
+    dns_endpoint_config {
+      allow_external_traffic = true
+    }
+  }
+
   release_channel {
     channel = "REGULAR"
   }
@@ -61,6 +72,13 @@ resource "google_container_cluster" "this" {
   remove_default_node_pool = true
   initial_node_count       = 1
   deletion_protection      = false
+
+  lifecycle {
+    precondition {
+      condition     = !var.gke_binauthz_enabled || var.binary_authorization_enabled
+      error_message = "gke_binauthz_enabled = true requires binary_authorization_enabled = true."
+    }
+  }
 
   depends_on = [google_project_service.this]
 }
@@ -79,7 +97,7 @@ resource "google_container_node_pool" "spot" {
     machine_type    = "e2-standard-2"
     disk_type       = "pd-standard"
     disk_size_gb    = 100
-    service_account = google_service_account.gke_nodes.email
+    service_account = google_service_account.gke_nodes[0].email
     oauth_scopes    = ["https://www.googleapis.com/auth/cloud-platform"]
   }
 
