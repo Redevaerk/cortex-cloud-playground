@@ -101,6 +101,23 @@ variable "broker_agent_proxy_port" {
   default     = 8888
 }
 
+variable "github_actions_enabled" {
+  description = "Create (true) or delete (false) the Workload Identity Federation pool, provider and service account used by GitHub Actions to push to the Artifact Registry. Requires registry_enabled = true."
+  type        = bool
+  default     = false
+
+  validation {
+    condition     = !var.github_actions_enabled || var.registry_enabled
+    error_message = "github_actions_enabled requires registry_enabled = true."
+  }
+}
+
+variable "github_repository" {
+  description = "GitHub repository (owner/name) allowed to authenticate through Workload Identity Federation."
+  type        = string
+  default     = "Redevaerk/cortex-cloud-playground"
+}
+
 variable "registry_enabled" {
   description = "Create (true) or delete (false) the Artifact Registry Docker repository. Disabling it deletes every image in it."
   type        = bool

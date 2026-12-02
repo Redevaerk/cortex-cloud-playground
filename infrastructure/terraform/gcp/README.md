@@ -14,6 +14,8 @@
 | `isolated_internet_access` | `false` | Gives the `isolated` subnet internet via NAT. |
 | `vpc_flow_logs_enabled` | `false` | Enables VPC Flow Logs (5s, 100% sampling, all metadata) on all subnets. |
 | `registry_enabled` | `true` | Creates/deletes the Artifact Registry and its images. |
+| `github_actions_enabled` | `false` | Creates/deletes the Workload Identity Federation pool/provider and the SA GitHub Actions uses to push to the registry (needs `registry_enabled`). |
+| `github_repository` | `Redevaerk/cortex-cloud-playground` | Only GitHub repository allowed to authenticate via WIF. |
 | `broker_image_enabled` | `false` | Creates/deletes the VMDK bucket, APIs and import IAM. |
 | `broker_enabled` | `false` | Creates/deletes the broker VM and firewalls. |
 | `broker_image` | `<name_prefix>broker` | Name of the imported image. |

@@ -29,6 +29,7 @@
               <option value="c299d580-1da4-4949-8a4e-1dd68e7e48a4" />
               <option value="0d021bad-4523-4c11-82f8-f8ee5c261712" />
               <option value="5ed7cbd5-e37d-4fd1-b10d-158196c2867d" />
+              <option value="59731679-c99b-4627-a2ad-bf9d981059f6" />
             </list>
           </value>
         </entry>
@@ -112,6 +113,8 @@
             <list>
               <option value="17404cb0-0b42-41a4-9077-31eb233320de" />
               <option value="a06e6868-cedd-45fe-ba6a-838e62b23ce5" />
+              <option value="0ce93848-57a8-4614-a555-588ba105356f" />
+              <option value="fcc44e61-f085-412e-8b2f-17ff42cbf657" />
             </list>
           </value>
         </entry>
@@ -162,6 +165,13 @@
               <option value="345ab395-7885-4380-b372-8c377b9aaf8c" />
               <option value="28d2cfa8-e31c-4e8b-8c7d-cd59f6c7d9ac" />
               <option value="d02458b4-5cda-4463-80b2-d6bb01e1bf87" />
+            </list>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/infrastructure/terraform/gcp/github.tf">
+          <value>
+            <list>
+              <option value="59731679-c99b-4627-a2ad-bf9d981059f6" />
             </list>
           </value>
         </entry>
@@ -298,6 +308,14 @@
           <value>
             <list>
               <option value="3f31454b-e5ac-4a9a-b3d9-5566879a95ac" />
+            </list>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/supplychainsecurity/containers/image/attestation/README.md">
+          <value>
+            <list>
+              <option value="0ce93848-57a8-4614-a555-588ba105356f" />
+              <option value="fcc44e61-f085-412e-8b2f-17ff42cbf657" />
             </list>
           </value>
         </entry>
@@ -524,6 +542,60 @@
                   <option name="relativePath" value="/mcp/cortex-mcp/pyproject.toml" />
                   <option name="fileName" value="pyproject.toml" />
                   <option name="extension" value=".toml" />
+                </ScanResultFileDetails>
+              </option>
+            </ScanResult>
+          </value>
+        </entry>
+        <entry key="0ce93848-57a8-4614-a555-588ba105356f">
+          <value>
+            <ScanResult>
+              <option name="codeAnnotation">
+                <map>
+                  <entry key="22">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="22" />
+                        <option name="text" value="COSIGN_PASSWORD=&quot;pa**********&quot; cosign generate-key-pair --output-key-prefix attest-demo" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+              <option name="description">
+                <ScanDescription>
+                  <option name="long" value="Base64 High Entropy String" />
+                  <option name="short" value="Base64 High Entropy String detected in code" />
+                </ScanDescription>
+              </option>
+              <option name="documentation" value="https://cortex-docs.paloaltonetworks.com/appsec-rules/secrets-security/appsec-secret-6" />
+              <option name="fixDefinition" value="" />
+              <option name="manualFix" value="To remediate a generic or high-entropy secret:&#10;&#10;1. Identify the service or resource protected by this secret (investigate variable names or surrounding code for context).&#10;&#10;2. Log in to the identified service and rotate the credentials.&#10;&#10;3. If the service cannot be identified, treat the secret as critical: check if it matches internal passwords or keys and rotate them as a precaution.&#10;&#10;4. Update your application configuration with the new value.&#10;&#10;&#10;Next, remove the secret from your codebase:&#10;&#10;1. Locate the exposed string in your codebase.&#10;&#10;2. Remove it or replace it with a secure variable or reference.&#10;&#10;&#10;Finally, clean your version control history:&#10;&#10;1. Permanently remove the sensitive data from your version control history to ensure it cannot be retrieved." />
+              <option name="originalResult" value="{&quot;check_id&quot;:&quot;APPSEC_SECRET_6&quot;,&quot;check_name&quot;:&quot;Base64 High Entropy String detected in code&quot;,&quot;code_block&quot;:[&quot;COSIGN_PASSWORD=\&quot;pa**********\&quot; cosign generate-key-pair --output-key-prefix attest-demo&quot;],&quot;file_abs_path&quot;:&quot;/home/fsantos/Documents/redevaerk/projects/cgd/cortex-cloud-playground/supplychainsecurity/containers/image/attestation/README.md&quot;,&quot;file_line_range&quot;:[22,23],&quot;file_path&quot;:&quot;/README.md&quot;,&quot;fixed_definition&quot;:&quot;&quot;,&quot;guideline&quot;:&quot;https://cortex-docs.paloaltonetworks.com/appsec-rules/secrets-security/appsec-secret-6&quot;,&quot;resource&quot;:&quot;local_repository_asset_id&quot;,&quot;manual_fix&quot;:&quot;To remediate a generic or high-entropy secret:\n\n1. Identify the service or resource protected by this secret (investigate variable names or surrounding code for context).\n\n2. Log in to the identified service and rotate the credentials.\n\n3. If the service cannot be identified, treat the secret as critical: check if it matches internal passwords or keys and rotate them as a precaution.\n\n4. Update your application configuration with the new value.\n\n\nNext, remove the secret from your codebase:\n\n1. Locate the exposed string in your codebase.\n\n2. Remove it or replace it with a secure variable or reference.\n\n\nFinally, clean your version control history:\n\n1. Permanently remove the sensitive data from your version control history to ensure it cannot be retrieved.&quot;,&quot;severity&quot;:&quot;LOW&quot;,&quot;description&quot;:&quot;Base64 High Entropy String&quot;,&quot;short_description&quot;:&quot;Base64 High Entropy String detected in code&quot;,&quot;evaluated_keys&quot;:null,&quot;inspected_key&quot;:&quot;&quot;}" />
+              <option name="secretValidation" value="UNKNOWN" />
+              <option name="severity" value="LOW" />
+              <option name="suppressible" value="true" />
+              <option name="id" value="0ce93848-57a8-4614-a555-588ba105356f" />
+              <option name="category" value="SECRETS" />
+              <option name="framework" value="SECRETS" />
+              <option name="checkId" value="APPSEC_SECRET_6" />
+              <option name="checkName" value="Base64 High Entropy String detected in code" />
+              <option name="resultName" value="Base64 High Entropy String detected in code" />
+              <option name="popupTitle" value="Base64 High Entropy String detected in code" />
+              <option name="resource" value="local_repository_asset_id" />
+              <option name="lineRange">
+                <Range>
+                  <option name="end" value="23" />
+                  <option name="start" value="22" />
+                </Range>
+              </option>
+              <option name="fileDetails">
+                <ScanResultFileDetails>
+                  <option name="absolutePath" value="$PROJECT_DIR$/supplychainsecurity/containers/image/attestation/README.md" />
+                  <option name="relativePath" value="/supplychainsecurity/containers/image/attestation/README.md" />
+                  <option name="fileName" value="README.md" />
+                  <option name="extension" value=".md" />
                 </ScanResultFileDetails>
               </option>
             </ScanResult>
@@ -3134,6 +3206,239 @@
                   <option name="relativePath" value="/mcp/cortex-mcp/pyproject.toml" />
                   <option name="fileName" value="pyproject.toml" />
                   <option name="extension" value=".toml" />
+                </ScanResultFileDetails>
+              </option>
+            </ScanResult>
+          </value>
+        </entry>
+        <entry key="59731679-c99b-4627-a2ad-bf9d981059f6">
+          <value>
+            <ScanResult>
+              <option name="codeAnnotation">
+                <map>
+                  <entry key="30">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="30" />
+                        <option name="text" value="resource &quot;google_iam_workload_identity_pool_provider&quot; &quot;github&quot; {" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="31">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="31" />
+                        <option name="text" value="  count = var.github_actions_enabled ? 1 : 0" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="32">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="32" />
+                        <option name="text" value="" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="33">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="33" />
+                        <option name="text" value="  project                            = google_project.this.project_id" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="34">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="34" />
+                        <option name="text" value="  workload_identity_pool_id          = google_iam_workload_identity_pool.github[0].workload_identity_pool_id" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="35">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="35" />
+                        <option name="text" value="  workload_identity_pool_provider_id = &quot;github&quot;" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="36">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="36" />
+                        <option name="text" value="  display_name                       = &quot;GitHub OIDC&quot;" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="37">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="37" />
+                        <option name="text" value="" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="38">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="38" />
+                        <option name="text" value="  attribute_mapping = {" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="39">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="39" />
+                        <option name="text" value="    &quot;google.subject&quot;       = &quot;assertion.sub&quot;" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="40">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="40" />
+                        <option name="text" value="    &quot;attribute.repository&quot; = &quot;assertion.repository&quot;" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="41">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="41" />
+                        <option name="text" value="    &quot;attribute.ref&quot;        = &quot;assertion.ref&quot;" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="42">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="42" />
+                        <option name="text" value="  }" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="43">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="43" />
+                        <option name="text" value="" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="44">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="44" />
+                        <option name="text" value="  # Only tokens issued for this repository are accepted." />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="45">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="45" />
+                        <option name="text" value="  attribute_condition = &quot;assertion.repository == \&quot;${var.github_repository}\&quot;&quot;" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="46">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="46" />
+                        <option name="text" value="" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="47">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="47" />
+                        <option name="text" value="  oidc {" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="48">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="48" />
+                        <option name="text" value="    issuer_uri = &quot;https://token.actions.githubusercontent.com&quot;" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="49">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="49" />
+                        <option name="text" value="  }" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                  <entry key="50">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="50" />
+                        <option name="text" value="}" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+              <option name="description">
+                <ScanDescription>
+                  <option name="long" value="Ensure GCP GitHub Actions OIDC trust policy is configured securely" />
+                  <option name="short" value="GCP GitHub Actions OIDC trust policy is insecurely configured" />
+                </ScanDescription>
+              </option>
+              <option name="documentation" value="https://cortex-docs.paloaltonetworks.com/appsec-rules/iac-security/iam/appsec-gcp-125" />
+              <option name="fixDefinition" value="" />
+              <option name="manualFix" value="*Resource:* google_iam_workload_identity_pool_provider&#10;* *Arguments:* role&#10;&#10;To mitigate this issue, make sure your `google_iam_workload_identity_pool_provider` resource is properly configured without insecure claims.&#10;&#10;- Avoid wildcards (`*`) or unsafe claim structures.&#10;- Ensure claims follow safe and restricted formats. Abusable claims include: &quot;workflow&quot;, &quot;environment&quot;, &quot;ref&quot;, &quot;context&quot;, &quot;head_ref&quot;, &quot;base_ref&quot;&#10;- Use a specific repository reference.&#10;&#10;Example:&#13;&#10;[source,go]&#13;&#10;----&#13;&#10;resource &quot;google_iam_workload_identity_pool_provider&quot; &quot;example&quot; {&#10; ...&#10; issuer_uri = &quot;https://token.actions.githubusercontent.com&quot;&#10; attribute_mapping = {&#10; &quot;google.subject&quot; = &quot;assertion.sub&quot;&#10; }&#10;- attribute_condition = &quot;assertion.sub == 'repo:*'&quot;&#10;+ attribute_condition = &quot;assertion.sub == 'repo:organization/repository'&quot;&#10;}&#13;&#10;----" />
+              <option name="originalResult" value="{&quot;check_id&quot;:&quot;APPSEC_GCP_125&quot;,&quot;check_name&quot;:&quot;GCP GitHub Actions OIDC trust policy is insecurely configured misconfiguration detected in code&quot;,&quot;code_block&quot;:[&quot;resource \&quot;google_iam_workload_identity_pool_provider\&quot; \&quot;github\&quot; {\n  count = var.github_actions_enabled ? 1 : 0\n\n  project                            = google_project.this.project_id\n  workload_identity_pool_id          = google_iam_workload_identity_pool.github[0].workload_identity_pool_id\n  workload_identity_pool_provider_id = \&quot;github\&quot;\n  display_name                       = \&quot;GitHub OIDC\&quot;\n\n  attribute_mapping = {\n    \&quot;google.subject\&quot;       = \&quot;assertion.sub\&quot;\n    \&quot;attribute.repository\&quot; = \&quot;assertion.repository\&quot;\n    \&quot;attribute.ref\&quot;        = \&quot;assertion.ref\&quot;\n  }\n\n  # Only tokens issued for this repository are accepted.\n  attribute_condition = \&quot;assertion.repository == \\\&quot;${var.github_repository}\\\&quot;\&quot;\n\n  oidc {\n    issuer_uri = \&quot;https://token.actions.githubusercontent.com\&quot;\n  }\n}&quot;],&quot;file_abs_path&quot;:&quot;/home/fsantos/Documents/redevaerk/projects/cgd/cortex-cloud-playground/infrastructure/terraform/gcp/github.tf&quot;,&quot;file_line_range&quot;:[30,50],&quot;file_path&quot;:&quot;/github.tf&quot;,&quot;fixed_definition&quot;:&quot;&quot;,&quot;guideline&quot;:&quot;https://cortex-docs.paloaltonetworks.com/appsec-rules/iac-security/iam/appsec-gcp-125&quot;,&quot;resource&quot;:&quot;google_iam_workload_identity_pool_provider.github&quot;,&quot;manual_fix&quot;:&quot;*Resource:* google_iam_workload_identity_pool_provider\n* *Arguments:* role\n\nTo mitigate this issue, make sure your `google_iam_workload_identity_pool_provider` resource is properly configured without insecure claims.\n\n- Avoid wildcards (`*`) or unsafe claim structures.\n- Ensure claims follow safe and restricted formats. Abusable claims include: \&quot;workflow\&quot;, \&quot;environment\&quot;, \&quot;ref\&quot;, \&quot;context\&quot;, \&quot;head_ref\&quot;, \&quot;base_ref\&quot;\n- Use a specific repository reference.\n\nExample:\r\n[source,go]\r\n----\r\nresource \&quot;google_iam_workload_identity_pool_provider\&quot; \&quot;example\&quot; {\n ...\n issuer_uri = \&quot;https://token.actions.githubusercontent.com\&quot;\n attribute_mapping = {\n \&quot;google.subject\&quot; = \&quot;assertion.sub\&quot;\n }\n- attribute_condition = \&quot;assertion.sub == 'repo:*'\&quot;\n+ attribute_condition = \&quot;assertion.sub == 'repo:organization/repository'\&quot;\n}\r\n----&quot;,&quot;severity&quot;:&quot;HIGH&quot;,&quot;description&quot;:&quot;Ensure GCP GitHub Actions OIDC trust policy is configured securely&quot;,&quot;short_description&quot;:&quot;GCP GitHub Actions OIDC trust policy is insecurely configured&quot;,&quot;evaluated_keys&quot;:null,&quot;inspected_key&quot;:&quot;&quot;}" />
+              <option name="severity" value="HIGH" />
+              <option name="suppressible" value="true" />
+              <option name="id" value="59731679-c99b-4627-a2ad-bf9d981059f6" />
+              <option name="category" value="IAC" />
+              <option name="framework" value="TERRAFORM" />
+              <option name="checkId" value="APPSEC_GCP_125" />
+              <option name="checkName" value="GCP GitHub Actions OIDC trust policy is insecurely configured misconfiguration detected in code" />
+              <option name="resultName" value="GCP GitHub Actions OIDC trust policy is insecurely configured misconfiguration detected in code" />
+              <option name="popupTitle" value="GCP GitHub Actions OIDC trust policy is insecurely configured" />
+              <option name="resource" value="google_iam_workload_identity_pool_provider.github" />
+              <option name="lineRange">
+                <Range>
+                  <option name="end" value="50" />
+                  <option name="start" value="30" />
+                </Range>
+              </option>
+              <option name="fileDetails">
+                <ScanResultFileDetails>
+                  <option name="absolutePath" value="$PROJECT_DIR$/infrastructure/terraform/gcp/github.tf" />
+                  <option name="relativePath" value="/infrastructure/terraform/gcp/github.tf" />
+                  <option name="fileName" value="github.tf" />
+                  <option name="extension" value=".tf" />
                 </ScanResultFileDetails>
               </option>
             </ScanResult>
@@ -11744,6 +12049,60 @@
             </ScanResult>
           </value>
         </entry>
+        <entry key="fcc44e61-f085-412e-8b2f-17ff42cbf657">
+          <value>
+            <ScanResult>
+              <option name="codeAnnotation">
+                <map>
+                  <entry key="26">
+                    <value>
+                      <ScanResultCodeAnnotation>
+                        <option name="row" value="26" />
+                        <option name="text" value="export CORTEX_API_KEY='0r2BdL**********'" />
+                        <option name="displayType" value="INFO" />
+                      </ScanResultCodeAnnotation>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+              <option name="description">
+                <ScanDescription>
+                  <option name="long" value="Base64 High Entropy String" />
+                  <option name="short" value="Base64 High Entropy String detected in code" />
+                </ScanDescription>
+              </option>
+              <option name="documentation" value="https://cortex-docs.paloaltonetworks.com/appsec-rules/secrets-security/appsec-secret-6" />
+              <option name="fixDefinition" value="" />
+              <option name="manualFix" value="To remediate a generic or high-entropy secret:&#10;&#10;1. Identify the service or resource protected by this secret (investigate variable names or surrounding code for context).&#10;&#10;2. Log in to the identified service and rotate the credentials.&#10;&#10;3. If the service cannot be identified, treat the secret as critical: check if it matches internal passwords or keys and rotate them as a precaution.&#10;&#10;4. Update your application configuration with the new value.&#10;&#10;&#10;Next, remove the secret from your codebase:&#10;&#10;1. Locate the exposed string in your codebase.&#10;&#10;2. Remove it or replace it with a secure variable or reference.&#10;&#10;&#10;Finally, clean your version control history:&#10;&#10;1. Permanently remove the sensitive data from your version control history to ensure it cannot be retrieved." />
+              <option name="originalResult" value="{&quot;check_id&quot;:&quot;APPSEC_SECRET_6&quot;,&quot;check_name&quot;:&quot;Base64 High Entropy String detected in code&quot;,&quot;code_block&quot;:[&quot;export CORTEX_API_KEY='0r2BdL**********'&quot;],&quot;file_abs_path&quot;:&quot;/home/fsantos/Documents/redevaerk/projects/cgd/cortex-cloud-playground/supplychainsecurity/containers/image/attestation/README.md&quot;,&quot;file_line_range&quot;:[26,27],&quot;file_path&quot;:&quot;/README.md&quot;,&quot;fixed_definition&quot;:&quot;&quot;,&quot;guideline&quot;:&quot;https://cortex-docs.paloaltonetworks.com/appsec-rules/secrets-security/appsec-secret-6&quot;,&quot;resource&quot;:&quot;local_repository_asset_id&quot;,&quot;manual_fix&quot;:&quot;To remediate a generic or high-entropy secret:\n\n1. Identify the service or resource protected by this secret (investigate variable names or surrounding code for context).\n\n2. Log in to the identified service and rotate the credentials.\n\n3. If the service cannot be identified, treat the secret as critical: check if it matches internal passwords or keys and rotate them as a precaution.\n\n4. Update your application configuration with the new value.\n\n\nNext, remove the secret from your codebase:\n\n1. Locate the exposed string in your codebase.\n\n2. Remove it or replace it with a secure variable or reference.\n\n\nFinally, clean your version control history:\n\n1. Permanently remove the sensitive data from your version control history to ensure it cannot be retrieved.&quot;,&quot;severity&quot;:&quot;LOW&quot;,&quot;description&quot;:&quot;Base64 High Entropy String&quot;,&quot;short_description&quot;:&quot;Base64 High Entropy String detected in code&quot;,&quot;evaluated_keys&quot;:null,&quot;inspected_key&quot;:&quot;&quot;}" />
+              <option name="secretValidation" value="UNKNOWN" />
+              <option name="severity" value="LOW" />
+              <option name="suppressible" value="true" />
+              <option name="id" value="fcc44e61-f085-412e-8b2f-17ff42cbf657" />
+              <option name="category" value="SECRETS" />
+              <option name="framework" value="SECRETS" />
+              <option name="checkId" value="APPSEC_SECRET_6" />
+              <option name="checkName" value="Base64 High Entropy String detected in code" />
+              <option name="resultName" value="Base64 High Entropy String detected in code" />
+              <option name="popupTitle" value="Base64 High Entropy String detected in code" />
+              <option name="resource" value="local_repository_asset_id" />
+              <option name="lineRange">
+                <Range>
+                  <option name="end" value="27" />
+                  <option name="start" value="26" />
+                </Range>
+              </option>
+              <option name="fileDetails">
+                <ScanResultFileDetails>
+                  <option name="absolutePath" value="$PROJECT_DIR$/supplychainsecurity/containers/image/attestation/README.md" />
+                  <option name="relativePath" value="/supplychainsecurity/containers/image/attestation/README.md" />
+                  <option name="fileName" value="README.md" />
+                  <option name="extension" value=".md" />
+                </ScanResultFileDetails>
+              </option>
+            </ScanResult>
+          </value>
+        </entry>
         <entry key="fe74af48-3600-46d4-aef9-df53c93f875f">
           <value>
             <ScanResult>
@@ -11801,7 +12160,7 @@
     </option>
     <option name="summary">
       <ScanSummary>
-        <option name="failed" value="98" />
+        <option name="failed" value="101" />
       </ScanSummary>
     </option>
   </component>

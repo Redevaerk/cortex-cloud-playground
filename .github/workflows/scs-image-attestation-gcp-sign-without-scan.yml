@@ -1,0 +1,71 @@
+# Signs an image without running cortexcli image scan first. Expected Cortex detection: APPSEC-ATTEST-2.
+name: SCS Image Attestation GCP - Sign Without Scan
+
+on:
+  workflow_dispatch:
+
+env:
+  CORTEX_API_KEY: ${{secrets.CORTEX_API_KEY}}
+  CORTEX_API_KEY_ID: ${{secrets.CORTEX_API_KEY_ID}}
+  CORTEX_API_URL: https://api-rv.xdr.eu.paloaltonetworks.com
+  IMAGE: europe-west1-docker.pkg.dev/cortex-sbx-6ec6ca/cortex-sbx-images/attest-demo
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  sign-without-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Authenticate to GCP
+      uses: google-github-actions/auth@v2
+      with:
+        workload_identity_provider: ${{secrets.GCP_WORKLOAD_IDENTITY_PROVIDER}}
+        service_account: ${{secrets.GCP_SERVICE_ACCOUNT}}
+
+    - name: Configure Docker for Artifact Registry
+      run: gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
+
+    - name: Build image
+      run: docker build -t "${IMAGE}:noscan-${{github.sha}}" supplychainsecurity/containers/image/attestation/gcp
+
+    - name: Push image
+      run: docker push "${IMAGE}:noscan-${{github.sha}}"
+
+    - name: Get image digest
+      run: |
+        IMAGE_DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "${IMAGE}:noscan-${{github.sha}}")
+        echo "IMAGE_DIGEST=${IMAGE_DIGEST}" >> "$GITHUB_ENV"
+        echo "${IMAGE_DIGEST}"
+
+    - name: Download cortexcli
+      run: |
+        set -x
+        crtx_resp=$(curl "${CORTEX_API_URL}/public_api/v1/unified-cli/releases/download-link?os=linux&architecture=amd64" \
+          -H "x-xdr-auth-id: ${CORTEX_API_KEY_ID}" \
+          -H "Authorization: ${CORTEX_API_KEY}")
+        crtx_url=$(echo $crtx_resp | jq -r ".signed_url")
+        curl -o cortexcli $crtx_url
+        chmod +x cortexcli
+        ./cortexcli --version
+
+    - name: Cortex attest sign
+      env:
+        COSIGN_PRIVATE_KEY: ${{secrets.COSIGN_PRIVATE_KEY}}
+        COSIGN_PASSWORD: ${{secrets.COSIGN_PASSWORD}}
+      run: |
+        printf '%s' "${COSIGN_PRIVATE_KEY}" > /tmp/cosign.key
+        ./cortexcli \
+          --api-base-url "${CORTEX_API_URL}" \
+          --api-key "${CORTEX_API_KEY}" \
+          --api-key-id "${CORTEX_API_KEY_ID}" \
+          attest sign --upload --image "${IMAGE_DIGEST}" --key /tmp/cosign.key
+
+    - name: Remove private key
+      if: always()
+      run: rm -f /tmp/cosign.key

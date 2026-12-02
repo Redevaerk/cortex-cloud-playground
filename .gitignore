@@ -23,3 +23,8 @@ tfplan
 .env
 .venv/
 __pycache__/
+
+# Cosign signing keys (never commit)
+cosign.key
+cosign.pub
+*.key
