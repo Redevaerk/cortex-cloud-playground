@@ -57,6 +57,9 @@ jobs:
         chmod +x cortexcli
         ./cortexcli --version
 
+    - name: Install Cortex CWP scanner dependencies
+      run: sudo apt-get update && sudo apt-get install -y libhyperscan5
+
     - name: Cortex image scan
       run: |
         ./cortexcli \
