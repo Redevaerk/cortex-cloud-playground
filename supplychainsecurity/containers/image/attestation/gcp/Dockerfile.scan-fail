@@ -1,0 +1,9 @@
+# Test image that must FAIL `cortexcli image scan` (AppSec policy: Malware, CI Image Scan, Block CI).
+# It contains the EICAR antivirus test file: a harmless, industry-standard string that
+# antivirus engines report as malware. The string is split in this file and only joined
+# at build time, so this Dockerfile itself does not trigger local antivirus/XDR agents.
+FROM nginx:alpine
+
+COPY index.html /usr/share/nginx/html/index.html
+
+RUN printf '%s%s%s' 'X5O!P%@AP[4\PZX54(P^)7CC)7}$' 'EICAR-STANDARD-' 'ANTIVIRUS-TEST-FILE!H+H*' > /usr/share/nginx/html/eicar.com

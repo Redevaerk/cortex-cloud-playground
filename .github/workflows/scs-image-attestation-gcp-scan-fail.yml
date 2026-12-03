@@ -1,0 +1,53 @@
+# Builds an image with the EICAR test file and scans it. Expected: cortexcli image scan
+# exits 1 (blocked by the AppSec policy Malware / CI Image Scan / Block CI) and the job fails.
+# No push, no sign: the image never leaves the runner.
+name: SCS Image Attestation GCP - Scan Fail
+
+on:
+  workflow_dispatch:
+
+env:
+  CORTEX_API_KEY: ${{secrets.CORTEX_API_KEY}}
+  CORTEX_API_KEY_ID: ${{secrets.CORTEX_API_KEY_ID}}
+  CORTEX_API_URL: https://api-rv.xdr.eu.paloaltonetworks.com
+  IMAGE: attest-demo-scan-fail
+
+permissions:
+  contents: read
+
+jobs:
+  scan-fail:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Build image
+      run: |
+        docker build \
+          -f supplychainsecurity/containers/image/attestation/gcp/Dockerfile.scan-fail \
+          -t "${IMAGE}:${{github.sha}}" \
+          supplychainsecurity/containers/image/attestation/gcp
+
+    - name: Download cortexcli
+      run: |
+        set -x
+        crtx_resp=$(curl "${CORTEX_API_URL}/public_api/v1/unified-cli/releases/download-link?os=linux&architecture=amd64" \
+          -H "x-xdr-auth-id: ${CORTEX_API_KEY_ID}" \
+          -H "Authorization: ${CORTEX_API_KEY}")
+        crtx_url=$(echo $crtx_resp | jq -r ".signed_url")
+        curl -o cortexcli $crtx_url
+        chmod +x cortexcli
+        ./cortexcli --version
+
+    - name: Install Cortex CWP scanner dependencies
+      run: sudo apt-get update && sudo apt-get install -y libhyperscan5
+
+    - name: Cortex image scan
+      run: |
+        ./cortexcli \
+          --api-base-url "${CORTEX_API_URL}" \
+          --api-key "${CORTEX_API_KEY}" \
+          --api-key-id "${CORTEX_API_KEY_ID}" \
+          image scan "${IMAGE}:${{github.sha}}"
